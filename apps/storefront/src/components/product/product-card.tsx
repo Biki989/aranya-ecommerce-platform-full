@@ -128,7 +128,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             {onSale ? (
               <>
                 <span className="font-semibold text-sale">{formatINR(lowest)}</span>
-                <span className="ml-2 text-[12px] text-ink/40 line-through">{formatINR(product.compareAt)}</span>
+                <span className="ml-2 text-[12px] text-ink/40 line-through">{formatINR(product.compareAt!)}</span>
               </>
             ) : (
               <span className="text-ink/85">{formatINR(lowest)}</span>
