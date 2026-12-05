@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errs=[]; page.on("pageerror",e=>errs.push(e.message));
+await page.goto("http://localhost:3000/admin/login", { waitUntil: "load" });
+await page.fill('input[type="email"]', "owner@aranya.in");
+await page.fill('input[type="password"]', "AranyaOwner@2026");
+await page.click('button[type="submit"]');
+await page.waitForURL("**/admin", { timeout: 20000 });
+await page.getByRole("button", { name: "Sign out" }).click();
+await page.waitForURL("**/admin/login", { timeout: 15000 });
+console.log("signed out ->", page.url(), "errors:", errs.slice(0,3));
+await browser.close();

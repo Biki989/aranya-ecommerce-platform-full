@@ -1,0 +1,45 @@
+{
+  "name": "storefront",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:reset": "node -e \"const fs=require('fs');for(const s of ['','-wal','-shm']){try{fs.unlinkSync('/home/z/my-project/db/custom.db'+s)}catch{}}console.log('database reset')\"",
+    "seed:assets": "bash /home/z/my-project/scripts/generate-assets.sh",
+    "optimize:assets": "node /home/z/my-project/scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "pdfkit": "^0.21.0",
+    "razorpay": "^2.9.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.4",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

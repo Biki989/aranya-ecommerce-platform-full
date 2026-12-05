@@ -1,0 +1,12 @@
+node_modules/
+.next/
+db/
+.env.local
+.env*.local
+*.log
+.DS_Store
+/tmp/
+skills/
+tool-results/
+upload/
+apps/storefront/.next/

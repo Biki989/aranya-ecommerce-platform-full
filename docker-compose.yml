@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: ./apps/storefront
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: file:/app/data/aranya.db
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      ORDER_TOKEN_SECRET: local-development-only-change-me
+      CRON_SECRET: local-development-only-change-me
+    volumes:
+      - aranya-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  aranya-data:

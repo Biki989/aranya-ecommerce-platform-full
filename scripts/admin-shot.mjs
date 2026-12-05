@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await page.goto("http://localhost:3000/admin/login", { waitUntil: "load" });
+await page.fill('input[type="email"]', "owner@aranya.in");
+await page.fill('input[type="password"]', "AranyaOwner@2026");
+await page.click('button[type="submit"]');
+await page.waitForURL("**/admin", { timeout: 20000 });
+await page.waitForTimeout(2500);
+await page.screenshot({ path: "/tmp/shots/admin-overview2.jpg", type: "jpeg", quality: 72 });
+await page.goto("http://localhost:3000/admin/orders", { waitUntil: "load" });
+await page.waitForTimeout(1000);
+await page.screenshot({ path: "/tmp/shots/admin-orders2.jpg", type: "jpeg", quality: 72 });
+console.log("ok");
+await browser.close();

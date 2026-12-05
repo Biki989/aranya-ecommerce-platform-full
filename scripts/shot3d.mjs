@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errs=[]; page.on("pageerror",e=>errs.push(e.message));
+await page.goto("http://localhost:3000/", { waitUntil: "load" });
+await page.waitForTimeout(3000);
+await page.evaluate(() => window.scrollTo({ top: 4100, behavior: "instant" }));
+await page.waitForTimeout(2500);
+await page.screenshot({ path: "/tmp/shots/3d-section.jpg", type: "jpeg", quality: 75 });
+console.log(errs.slice(0,3));
+await browser.close();
